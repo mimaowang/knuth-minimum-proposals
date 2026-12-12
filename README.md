@@ -18,9 +18,9 @@ For example, three schools can use any mixture of $a>b>c$ and $b>a>c$ and still 
 
 ## What was known
 
-[Knuth (1996, §6)](https://doi.org/10.1006/jagm.1996.0020) found the value for a common priority order. [Knoblauch (2007, Proposition 3)](https://media.economics.uconn.edu/working/2007-15.pdf#page=5) showed that for any sequence of priority profiles the ratio of the expected number of applications to Knuth’s value tends to one as the market grows. The ratio could approach one from either side. Knuth’s question asks whether it can ever fall below one, even in a single finite market.
+[Knuth (1996, §6)](https://doi.org/10.1006/jagm.1996.0020) found the value for a common priority order. [Knoblauch (2007, Proposition 3)](https://media.economics.uconn.edu/working/2007-15.pdf#page=5) showed that for any sequence of priority profiles the ratio of the expected number of applications to Knuth’s value tends to one as the market grows. The limit alone leaves open whether the ratio can ever fall below one in a finite market.
 
-For acyclic priorities, equality follows by [combining results of Ergin and Bade](REFERENCES.md#priorities-and-assignment). Our main step is to prove that **every priority profile containing a cycle has an expected total strictly above the minimum**. This resolves [`KnuthStableMarriage.minimum_proposals` in Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/a370ac7b70407eff0cef2472ba36997aeba5a45f/FormalConjectures/Paper/KnuthStableMarriage.lean#L65-L73) and completes the characterization of equality. Knuth’s two questions about the maximum are separate.
+For acyclic priorities, equality follows by [combining results of Ergin and Bade](REFERENCES.md#priorities-and-assignment). We prove that **whenever the priorities contain a cycle, students make strictly more applications on average than they would under a common priority order**. This resolves [`KnuthStableMarriage.minimum_proposals` in Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/a370ac7b70407eff0cef2472ba36997aeba5a45f/FormalConjectures/Paper/KnuthStableMarriage.lean#L65-L73) and completes the characterization of equality. Knuth’s two questions about the maximum are separate.
 
 ## How the proof works
 
@@ -28,7 +28,11 @@ Imagine inserting one extra school at a uniformly random position on each studen
 
 This score measures the gap from Knuth’s bound. Its expectation is exactly the gap divided by $n+1$. Some outcomes score below zero. For example, if exactly two students apply to the extra school and each is the only applicant to their final school, the score is $-1$.
 
-The [proof](PROOF.md) groups outcomes that carry the same probability and counts their contributions together. The difficulty is that two chains of rejections can pass through the same student. We count the students reached by either chain just once, then hold the shared parts fixed while varying the rest of the assignment. The remaining choices form directed forests. A determinant counts these forests with signs. Regrouping its terms across assignments shows that the contributions in each group sum to at least zero. A priority cycle always leaves a strictly positive contribution.
+For each student, count how many schools on the expanded list come before the school that admits them. The [proof](PROOF.md) groups proposal records that give the same count for each student. Every record in a group then has the same probability.
+
+To see why the count is delicate, draw an arrow from each student to everyone their school turned away. Following the arrows from two different students can lead to the same person. We count everyone reached along either route just once. We then hold fixed the part of the graph from each meeting point onward. What remains is a collection of directed trees.
+
+A determinant counts these forests with signs. For a single assignment the result can still be negative. The proof shows how to regroup terms across assignments by keeping track of two schools for each student. The terms in each new group sum to at least zero. When the priorities contain a cycle, a separate term gives a strictly positive contribution.
 
 [References and attribution](REFERENCES.md) give the sources for the matching and counting arguments.
 

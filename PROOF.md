@@ -60,7 +60,7 @@ A record $(\mu,G,S)$ is possible precisely when both conditions below hold.
 
 To prove the criterion, arrange each applicant $j$'s real list so that exactly the schools $\mu(i)$ with $j\in L_i$ precede $\mu(j)$. Condition 1 says exactly that $\mu$ is stable. If the pointers form a cycle, give each school on the cycle to the applicant it points to. All applicants on the cycle improve. The new assignment is stable. Anyone who prefers a school to the new assignment also preferred it to the old one and was among that school's rejected applicants. A school that changed hands now has its highest-priority rejected applicant. Every other school still has its original assignee. Neither kind of school can form a blocking pair. Thus $\mu$ cannot be applicant optimal.
 
-Conversely, suppose $\mu$ is stable and the applicant-optimal stable assignment improves the lot of a nonempty set $B$ of applicants. Everyone outside $B$ keeps the same school. For each $i\in B$, the school $\mu(i)$ now admits some member of $B$ who preferred it to their old school and hence belongs to $L_i$. The highest-priority member of $L_i$ must also belong to $B$. Otherwise that person would still have the old assignment and would block with $\mu(i)$. Following pointers within the finite set $B$ gives a cycle. This proves the criterion, a version of the [rotation argument for stable marriage](REFERENCES.md#matching-and-proposal-records).
+Conversely, suppose $\mu$ is stable. Let $B$ be the set of all applicants who strictly prefer their school in the applicant-optimal stable assignment to their school under $\mu$. Suppose $B$ is nonempty. By applicant optimality, everyone outside $B$ keeps the same school. For each $i\in B$, the school $\mu(i)$ now admits some member of $B$ who preferred it to their old school and hence belongs to $L_i$. The highest-priority member of $L_i$ must also belong to $B$. Otherwise that person would still have the old assignment and would block with $\mu(i)$. Following pointers within the finite set $B$ gives a cycle. This proves the criterion, a version of the [rotation argument for stable marriage](REFERENCES.md#matching-and-proposal-records).
 
 For a possible record define
 
@@ -93,20 +93,20 @@ $$
 
 The indicator on the right is nonnegative. We next group the remaining terms across records.
 
-## 4. What can vary when a path has two predecessors?
+## 4. The forest that remains when we fix the intersections
 
 Fix a term of (3) with $|A|\ge 2$. Compute indegrees and ancestors inside $G[A]$. Put a vertex in $U$ if it and all its ancestors have indegree at most one. Let $W=A\setminus U$. Thus $W$ consists of all vertices of indegree at least two and all their successors. There is no edge from $W$ to $U$. All sources lie in $U$, where the graph is a forest oriented away from its roots.
 
 There are at least two vertices in $U$. This is immediate if $W$ is empty. Otherwise take a source of $G[W]$. It must itself have indegree at least two in $G[A]$, since a path from any earlier intersection would give it a predecessor in $W$. At least two distinct predecessors therefore lie in $U$.
 
-To form a group of terms, fix $A,U$ and, for every applicant outside $U$, the assigned school, all outgoing edges and the presence or absence of a mark. Let $V$ consist of the schools left for $U$. For each $v\in V$ also fix the set $C_v$ of rejected applicants at $v$ who lie in $W$. We index $C_v$ **by school** so that it stays with the same school when that school's assignee changes. Closure of $A$ rules out any further edges from $U$ to its complement.
+To form a group of terms, fix $A,U$ and, for every applicant outside $U$, the assigned school, all outgoing edges and the presence or absence of a mark. Let $V$ consist of the schools left for $U$. For each $v\in V$ also fix the set $C_v$ of rejected applicants at $v$ who lie in $W$. We index $C_v$ **by school** so that it stays with the same school when that school's assignee changes. Since $A$ is closed under outgoing edges, every edge from $U$ to a vertex outside $U$ ends in $W$. The sets $C_v$ therefore account for all such edges.
 
 The choices left in the group are the following.
 
 1. Choose a bijection $\mu:U\to V$ that assigns each school $v$ someone it ranks above every member of $C_v$. Those eligible at $v$ form an initial segment of its ranking restricted to $U$.
 2. Choose any forest on $U$ directed away from its roots, allowing the edge $i\to j$ exactly when $i\succ_{\mu(i)}j$. Mark the roots and no other vertices of $U$.
 
-We verify that these choices give exactly the terms in the group. Restore the edges to $C_{\mu(i)}$ at each $i\in U$. The set $A$ stays closed and acyclic. Each vertex of $W$ receives the same number of edges from $U$ as before, and the graph inside $W$ is unchanged. The intersections and all their successors thus give exactly the same $W$. Since no edge leads back to $U$, its vertices satisfy the required indegree condition on all ancestors.
+We verify that these choices give exactly the terms in the group. Restore the edges to $C_{\mu(i)}$ at each $i\in U$. The set $A$ stays closed and acyclic. Each vertex of $W$ receives the same number of edges from $U$ as before, and the graph inside $W$ is unchanged. The intersections and all their successors thus give exactly the same $W$. Within $G[A]$, no edge leads from $W$ to $U$. Every ancestor of a vertex in $U$ therefore lies in the forest on $U$ and has indegree at most one in $G[A]$.
 
 The pointer choices outside $A$ are fixed, even for schools that point into $A$. A path entering $A$ cannot leave and cannot cycle inside it. The record therefore still meets both conditions of Section 2. Each $j\in U$ has exactly one incoming edge from $A$ or a mark, and its incoming edges from outside $A$ are fixed. The other vertices keep both their indegrees and their marks. Consequently every coordinate of $c$ is unchanged. Finally, restricting a term to $U$ recovers its bijection and forest uniquely. The number $r(A)$ is the number of roots of that forest.
 
@@ -128,7 +128,7 @@ $$
 K_\mu=(m-1)I-D_B+B.
 $$
 
-For each $j$ there are $m-1-(D_B)_{jj}$ allowed parents. Comparing the diagonal and off-diagonal entries gives $L-I=K_\mu-J$. Since $K_\mu J=(m-1)J$, this is $K_\mu(I-J/(m-1))$. The matrix $J$ acts by $m$ on constant vectors and by zero on vectors whose entries sum to zero. Hence
+For each $j$ there are $`m-1-(D_B)_{jj}`$ allowed parents. Comparing the diagonal and off-diagonal entries gives $`L-I=K_\mu-J`$. Since $K_\mu J=(m-1)J$, this is $K_\mu(I-J/(m-1))$. The matrix $J$ acts by $m$ on constant vectors and by zero on vectors whose entries sum to zero. Hence
 
 $$
 \sum_F(-1)^{r(F)+1}=-\det(L-I)
@@ -176,7 +176,7 @@ Thus the row choices reproduce exactly $\nu$ and $b$. The two permutations are i
 
 ### 5.3. Each new group has nonnegative sum
 
-Write $R=M-I$. Each row of $R$ has at most one nonzero entry, equal to one. For $0\le t<1$, the equation $(I+tR)x=0$ implies $\|x\|_\infty\le t\|x\|_\infty$, hence $x=0$. The determinant of $I+tR$ starts at one and cannot change sign on this interval. Continuity at $t=1$ gives $\det M\ge 0$.
+Write $R=M-I$. Each row of $R$ has at most one nonzero entry, equal to one. For $0\le t<1$, the equation $(I+tR)x=0$ implies $`\lVert x\rVert_\infty \le t\lVert x\rVert_\infty`$, hence $x=0$. The determinant of $I+tR$ starts at one and cannot change sign on this interval. Continuity at $t=1$ gives $\det M\ge 0$.
 
 One can also see the cancellation directly. A permutation term uses off-diagonal entries only on disjoint cycles of $j\mapsto h(j)$ whose members all have $p_j=1$. Each such cycle $C$ can be taken or omitted, so it contributes a factor $1+(-1)^{|C|-1}$. This is zero for even cycles and two for odd cycles.
 
